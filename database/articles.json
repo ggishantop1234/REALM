@@ -1,0 +1,19 @@
+[
+  {
+    "id": "article-1",
+    "title": "Breaking into the Tech Industry: A Graduate's Guide",
+    "content": "Starting your career in technology can seem daunting, but with the right approach and preparation, you can land your dream job. Here are key strategies that worked for me and many other successful graduates...\n\nFirst, focus on building a strong foundation in programming fundamentals. Don't just learn syntax – understand concepts like data structures, algorithms, and system design.\n\nSecond, build projects that showcase your skills. Employers want to see what you can create, not just what you've studied.\n\nThird, network actively. Attend meetups, join online communities, and don't be afraid to reach out to professionals for advice.",
+    "tags": [
+      "career",
+      "technology",
+      "guide"
+    ],
+    "authorId": "admin-1757528140634",
+    "authorName": "System Administrator",
+    "published": true,
+    "views": 156,
+    "likes": 23,
+    "comments": [],
+    "createdAt": "2025-09-10T18:15:40.634Z"
+  }
+]

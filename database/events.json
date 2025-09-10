@@ -1,0 +1,42 @@
+[
+  {
+    "id": "event-1",
+    "title": "Career Guidance Workshop",
+    "description": "Learn about career paths in technology and how to prepare for interviews.",
+    "date": "2025-09-15",
+    "time": "14:00",
+    "type": "workshop",
+    "maxParticipants": 50,
+    "createdBy": "admin-1757528140633",
+    "createdByName": "System Administrator",
+    "participants": [],
+    "status": "active",
+    "tags": [
+      "career",
+      "technology",
+      "interview"
+    ],
+    "location": "Virtual",
+    "createdAt": "2025-09-10T18:15:40.633Z"
+  },
+  {
+    "id": "event-2",
+    "title": "Alumni Networking Session",
+    "description": "Connect with alumni from various industries and build your professional network.",
+    "date": "2025-09-20",
+    "time": "18:00",
+    "type": "networking",
+    "maxParticipants": 100,
+    "createdBy": "admin-1757528140633",
+    "createdByName": "System Administrator",
+    "participants": [],
+    "status": "active",
+    "tags": [
+      "networking",
+      "alumni",
+      "professional"
+    ],
+    "location": "Virtual",
+    "createdAt": "2025-09-10T18:15:40.633Z"
+  }
+]
