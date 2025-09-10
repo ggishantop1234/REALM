@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1757524708567",
+    "fullName": "jojo",
+    "email": "jojo@gmail.com",
+    "password": "$2b$10$T6xaXChXkbVc7chBlmAFY.AyidJnfssXyzaYSsABdeDKORu1bbNcS",
+    "userType": "student",
+    "course": "btech",
+    "branch": "it",
+    "year": 2005,
+    "enrollmentNumber": "081",
+    "verified": false,
+    "createdAt": "2025-09-10T17:18:28.567Z",
+    "lastActive": "2025-09-10T19:29:43.006Z"
+  },
+  {
+    "id": "admin-1757525039056",
+    "fullName": "Admin User",
+    "email": "admin@realm.com",
+    "password": "$2a$10$N9qo8uLOickgx2ZMRZoMye.Uo04oZy4ARAOrwBJqiqD5kqgU.JQ1C",
+    "userType": "admin",
+    "course": "Admin",
+    "branch": "Admin",
+    "year": 2025,
+    "enrollmentNumber": "ADMIN001",
+    "verified": true,
+    "createdAt": "2025-09-10T17:23:59.056Z"
+  }
+]
