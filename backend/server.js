@@ -24,6 +24,12 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'your-super-secret-jwt-key-change-in-production';
 const NODE_ENV = process.env.NODE_ENV || 'development';
+const DEV_ALLOWED_ORIGINS = [
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+    'http://localhost:5500',
+    'http://127.0.0.1:5500'
+];
 
 // Security & Performance Middleware
 app.use(helmet({
@@ -34,7 +40,9 @@ app.use(helmet({
             fontSrc: ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com"],
             scriptSrc: ["'self'"],
             imgSrc: ["'self'", "data:", "https:", "blob:"],
-            connectSrc: ["'self'"]
+            connectSrc: NODE_ENV === 'production'
+                ? ["'self'"]
+                : ["'self'", 'http://localhost:3000', 'http://127.0.0.1:3000']
         }
     }
 }));
@@ -46,7 +54,7 @@ app.use(morgan('combined'));
 app.use(cors({
     origin: NODE_ENV === 'production' 
         ? ['https://yourdomain.com', 'https://www.yourdomain.com']
-        : ['http://localhost:3000', 'http://127.0.0.1:3000'],
+        : DEV_ALLOWED_ORIGINS,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
