@@ -3,6 +3,9 @@
 
 let currentUser = null;
 let authToken = null;
+const API_BASE_URL = window.REALM_API_BASE_URL
+    || localStorage.getItem('realmApiBaseUrl')
+    || (window.location.port === '3000' ? '' : 'http://localhost:3000');
 
 const authPage = document.getElementById('auth-page');
 const dashboardPage = document.getElementById('dashboard-page');
@@ -39,7 +42,7 @@ async function updateServerStatus() {
     if (!apiStatus) return;
 
     try {
-        const response = await fetch('/api/health');
+        const response = await fetch(`${API_BASE_URL}/api/health`);
         if (response.ok) {
             apiStatus.className = 'api-status online';
             apiStatus.querySelector('.status-text').textContent = 'Server online';
@@ -116,15 +119,13 @@ async function handleLogin(e) {
     const password = document.getElementById('loginPassword').value;
 
     try {
-        const response = await fetch('/api/login', {
+        const { response, data } = await apiRequest('/api/login', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({ email, password }),
         });
-
-        const data = await response.json();
 
         if (response.ok) {
             authToken = data.token;
@@ -135,7 +136,7 @@ async function handleLogin(e) {
             showDashboard();
             showAlert('Login successful!', 'success');
         } else {
-            showAlert(data.error || 'Login failed', 'error');
+            showAlert(data?.error || 'Login failed', 'error');
         }
     } catch (error) {
         console.error('Login error:', error);
@@ -158,7 +159,7 @@ async function handleRegister(e) {
     };
 
     try {
-        const response = await fetch('/api/register', {
+        const { response, data } = await apiRequest('/api/register', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -166,24 +167,23 @@ async function handleRegister(e) {
             body: JSON.stringify(formData),
         });
 
-        const data = await response.json();
-
         if (response.ok) {
             showAlert('Account created successfully! Please login.', 'success');
             showLoginForm();
             document.getElementById('registerForm').reset();
         } else {
-            showAlert(data.error || 'Registration failed', 'error');
+            const details = Array.isArray(data?.details) ? `: ${data.details[0]}` : '';
+            showAlert((data?.error || 'Registration failed') + details, 'error');
         }
     } catch (error) {
         console.error('Registration error:', error);
-        showAlert('Network error. Please try again.', 'error');
+        showAlert('Network error. Backend may be running on a different port. Try setting window.REALM_API_BASE_URL.', 'error');
     }
 }
 
 async function loadUserProfile() {
     try {
-        const response = await fetch('/api/profile', {
+        const response = await fetch(`${API_BASE_URL}/api/profile`, {
             headers: {
                 'Authorization': `Bearer ${authToken}`
             }
@@ -228,7 +228,7 @@ function showDashboard() {
 
 async function loadDashboardStats() {
     try {
-        const response = await fetch('/api/dashboard/stats', {
+        const response = await fetch(`${API_BASE_URL}/api/dashboard/stats`, {
             headers: {
                 'Authorization': `Bearer ${authToken}`
             }
@@ -241,6 +241,18 @@ async function loadDashboardStats() {
     } catch (error) {
         console.error('Stats load error:', error);
     }
+}
+
+async function apiRequest(path, options = {}) {
+    const response = await fetch(`${API_BASE_URL}${path}`, options);
+    const contentType = response.headers.get('content-type') || '';
+
+    let data = null;
+    if (contentType.includes('application/json')) {
+        data = await response.json();
+    }
+
+    return { response, data };
 }
 
 function displayStats(stats) {
