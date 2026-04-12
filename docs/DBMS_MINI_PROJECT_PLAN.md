@@ -13,7 +13,33 @@ Current backend reads and writes JSON files (`users.json`, `events.json`, `artic
 - **Auth**: Keep JWT + bcrypt logic already present in backend
 - **Migration strategy**: API-compatible replacement (same endpoints, new persistence layer)
 
-## 3) Migration phases
+## 3) What to do now (immediate runnable steps)
+
+1. Create and configure backend env:
+   ```bash
+   cp backend/.env.example backend/.env
+   # adjust DATABASE_URL for your local PostgreSQL
+   ```
+2. Create DB in PostgreSQL:
+   ```sql
+   CREATE DATABASE realm_db;
+   ```
+3. Apply schema and seed:
+   ```bash
+   cd backend
+   npm run db:apply-schema
+   npm run db:seed
+   ```
+4. Migrate existing JSON records into PostgreSQL:
+   ```bash
+   npm run db:migrate-json
+   ```
+5. Start server:
+   ```bash
+   npm start
+   ```
+
+## 4) Migration phases
 
 ### Phase A: Schema and seed setup
 
@@ -35,11 +61,7 @@ Current backend reads and writes JSON files (`users.json`, `events.json`, `artic
 1. Add `pg` dependency in `backend/package.json`.
 2. Create `backend/db/pool.js` for shared DB connection pool.
 3. Create repository files:
-   - `backend/db/users.repo.js`
-   - `backend/db/events.repo.js`
-   - `backend/db/articles.repo.js`
-   - `backend/db/questions.repo.js`
-   - `backend/db/notifications.repo.js`
+   - `backend/db/repositories.js`
 4. Replace JSON `db.read/db.write` operations with SQL in:
    - `/api/register`
    - `/api/login`
@@ -53,7 +75,7 @@ Current backend reads and writes JSON files (`users.json`, `events.json`, `artic
 3. Add at least 8 analytical SQL queries for report appendix.
 4. Demonstrate constraints (e.g., duplicate email blocked by `UNIQUE`).
 
-## 4) Suggested ER model
+## 5) Suggested ER model
 
 - **User** 1—N **Event** (creator)
 - **User** N—M **Event** via `event_participants`
@@ -62,7 +84,7 @@ Current backend reads and writes JSON files (`users.json`, `events.json`, `artic
 - **Question** 1—N **QuestionAnswer**
 - **User** 1—N **Notification**
 
-## 5) Report checklist (for submission)
+## 6) Report checklist (for submission)
 
 - Problem statement + objectives
 - ER diagram + relational schema
@@ -73,7 +95,7 @@ Current backend reads and writes JSON files (`users.json`, `events.json`, `artic
 - Screenshots (auth, dashboard, analytics)
 - Future scope
 
-## 6) Viva/demo checklist
+## 7) Viva/demo checklist
 
 - Show one registration and login flow
 - Show admin dashboard counts from SQL view
