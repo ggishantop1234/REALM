@@ -44,6 +44,32 @@ body {
     margin-bottom: 0.5rem;
 }
 
+.api-status {
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffd166;
+}
+
+.api-status.online .status-dot {
+    background: #22c55e;
+}
+
+.api-status.offline .status-dot {
+    background: #ef4444;
+}
+
 .auth-form {
     background: white;
     padding: 2rem;
@@ -236,6 +262,30 @@ body {
     color: #666;
     font-size: 0.9rem;
     margin-top: 0.5rem;
+}
+
+.empty-state {
+    background: white;
+    border: 1px dashed #d2d7f0;
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    color: #5a5f75;
+}
+
+.search-item {
+    width: 100%;
+    border: none;
+    background: #fff;
+    text-align: left;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: #2f3550;
+}
+
+.search-item:hover {
+    background: #f5f7ff;
 }
 
 .recent-activities {

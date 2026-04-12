@@ -1,26 +1,4 @@
 // js/app.js
-// Hide loading screen when page is ready
-document.addEventListener('DOMContentLoaded', function() {
-    // Hide loading screen after a short delay
-    setTimeout(() => {
-        const loadingScreen = document.getElementById('loading-screen');
-        if (loadingScreen) {
-            loadingScreen.classList.add('fade-out');
-            setTimeout(() => {
-                loadingScreen.style.display = 'none';
-            }, 500);
-        }
-    }, 1000); // Show loading for 1 second
-    
-    // Continue with the rest of your initialization...
-    const token = localStorage.getItem('authToken');
-    if (token) {
-        authToken = token;
-        loadUserProfile();
-    }
-
-    setupEventListeners();
-});
 
 
 let currentUser = null;
@@ -32,6 +10,9 @@ const loginForm = document.getElementById('login-form');
 const registerForm = document.getElementById('register-form');
 
 document.addEventListener('DOMContentLoaded', function() {
+    hideLoadingScreen();
+    updateServerStatus();
+
     const token = localStorage.getItem('authToken');
     if (token) {
         authToken = token;
@@ -40,6 +21,37 @@ document.addEventListener('DOMContentLoaded', function() {
 
     setupEventListeners();
 });
+
+function hideLoadingScreen() {
+    setTimeout(() => {
+        const loadingScreen = document.getElementById('loading-screen');
+        if (loadingScreen) {
+            loadingScreen.classList.add('fade-out');
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+            }, 500);
+        }
+    }, 1000);
+}
+
+async function updateServerStatus() {
+    const apiStatus = document.getElementById('apiStatus');
+    if (!apiStatus) return;
+
+    try {
+        const response = await fetch('/api/health');
+        if (response.ok) {
+            apiStatus.className = 'api-status online';
+            apiStatus.querySelector('.status-text').textContent = 'Server online';
+            return;
+        }
+    } catch (error) {
+        console.warn('Health check failed:', error);
+    }
+
+    apiStatus.className = 'api-status offline';
+    apiStatus.querySelector('.status-text').textContent = 'Server unreachable';
+}
 
 function setupEventListeners() {
     // Auth toggles
@@ -65,6 +77,10 @@ function setupEventListeners() {
             switchTab(e.target.dataset.tab);
         });
     });
+
+    document.getElementById('globalSearch')?.addEventListener('input', debounce((e) => {
+        handleGlobalSearch(e.target.value);
+    }, 200));
 
     // Content form submissions
     document.getElementById('hostEventForm')?.addEventListener('submit', handleCreateEvent);
@@ -331,7 +347,7 @@ function displayEvents(events) {
     if (!eventsList) return;
 
     if (events.length === 0) {
-        eventsList.innerHTML = '<p>No events found.</p>';
+        eventsList.innerHTML = `<div class="empty-state">No events found yet. Check back soon for upcoming sessions.</div>`;
         return;
     }
 
@@ -428,7 +444,7 @@ function displayArticles(articles) {
     if (!articlesList) return;
 
     if (articles.length === 0) {
-        articlesList.innerHTML = '<p>No articles found.</p>';
+        articlesList.innerHTML = `<div class="empty-state">No articles published yet.</div>`;
         return;
     }
 
@@ -505,7 +521,7 @@ function displayQuestions(questions) {
     if (!questionsList) return;
 
     if (questions.length === 0) {
-        questionsList.innerHTML = '<p>No questions found. Be the first to ask!</p>';
+        questionsList.innerHTML = `<div class="empty-state">No questions found. Be the first to ask!</div>`;
         return;
     }
 
@@ -676,6 +692,57 @@ function displayAdminUsers(users) {
             </tbody>
         </table>
     `;
+}
+
+function debounce(fn, delay = 200) {
+    let timer;
+    return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), delay);
+    };
+}
+
+function handleGlobalSearch(query) {
+    const searchDropdown = document.getElementById('searchDropdown');
+    if (!searchDropdown) return;
+
+    const cleanedQuery = query.trim().toLowerCase();
+    if (!cleanedQuery) {
+        searchDropdown.innerHTML = '';
+        searchDropdown.style.display = 'none';
+        return;
+    }
+
+    const searchable = [
+        { label: 'Dashboard', tab: 'dashboard', icon: 'fas fa-home' },
+        { label: 'Events', tab: 'events', icon: 'fas fa-calendar' },
+        { label: 'Articles', tab: 'articles', icon: 'fas fa-newspaper' },
+        { label: 'Q&A', tab: 'qa', icon: 'fas fa-question-circle' },
+        { label: 'Profile', tab: 'profile', icon: 'fas fa-user' }
+    ];
+
+    const matches = searchable.filter(item => item.label.toLowerCase().includes(cleanedQuery));
+    if (matches.length === 0) {
+        searchDropdown.innerHTML = '<div class="search-item">No results found</div>';
+        searchDropdown.style.display = 'block';
+        return;
+    }
+
+    searchDropdown.innerHTML = matches
+        .map(item => `<button type="button" class="search-item" data-target-tab="${item.tab}">
+            <i class="${item.icon}"></i> ${item.label}
+        </button>`)
+        .join('');
+    searchDropdown.style.display = 'block';
+
+    searchDropdown.querySelectorAll('.search-item[data-target-tab]').forEach((button) => {
+        button.addEventListener('click', () => {
+            switchTab(button.dataset.targetTab);
+            searchDropdown.innerHTML = '';
+            searchDropdown.style.display = 'none';
+            document.getElementById('globalSearch').value = '';
+        });
+    });
 }
 
 async function verifyUser(userId) {
