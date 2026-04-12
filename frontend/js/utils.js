@@ -151,6 +151,10 @@ function removeFromStorage(key) {
 }
 
 // API Utilities
+const UTILS_API_BASE_URL = window.REALM_API_BASE_URL
+    || localStorage.getItem('realmApiBaseUrl')
+    || (window.location.port === '3000' ? '' : 'http://localhost:3000');
+
 function createApiHeaders(includeAuth = true) {
     const headers = {
         'Content-Type': 'application/json'
@@ -163,20 +167,25 @@ function createApiHeaders(includeAuth = true) {
     return headers;
 }
 
-async function apiRequest(url, options = {}) {
+async function apiRequest(path, options = {}) {
     try {
         const defaultOptions = {
             headers: createApiHeaders(options.auth !== false)
         };
-        
-        const response = await fetch(url, { ...defaultOptions, ...options });
-        const data = await response.json();
-        
-        if (!response.ok) {
-            throw new Error(data.error || `HTTP error! status: ${response.status}`);
+
+        const response = await fetch(`${UTILS_API_BASE_URL}${path}`, { ...defaultOptions, ...options });
+        const rawBody = await response.text();
+        let data = null;
+
+        if (rawBody) {
+            try {
+                data = JSON.parse(rawBody);
+            } catch (error) {
+                data = { error: 'Invalid JSON response from server' };
+            }
         }
-        
-        return data;
+
+        return { response, data };
     } catch (error) {
         console.error('API request failed:', error);
         throw error;
