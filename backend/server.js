@@ -43,10 +43,25 @@ app.use(compression());
 app.use(morgan('combined'));
 
 // CORS with proper configuration
+const allowedProductionOrigins = ['https://yourdomain.com', 'https://www.yourdomain.com'];
+
 app.use(cors({
-    origin: NODE_ENV === 'production' 
-        ? ['https://yourdomain.com', 'https://www.yourdomain.com']
-        : ['http://localhost:3000', 'http://127.0.0.1:3000'],
+    origin: (origin, callback) => {
+        // Allow non-browser clients (curl/postman) and same-origin requests
+        if (!origin) {
+            return callback(null, true);
+        }
+
+        if (NODE_ENV === 'production') {
+            if (allowedProductionOrigins.includes(origin)) {
+                return callback(null, true);
+            }
+            return callback(new Error('CORS not allowed for this origin'));
+        }
+
+        // In development, allow all origins to avoid local tooling/CORS friction.
+        return callback(null, true);
+    },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']

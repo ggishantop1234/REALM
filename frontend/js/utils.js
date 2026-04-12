@@ -151,6 +151,22 @@ function removeFromStorage(key) {
 }
 
 // API Utilities
+function resolveApiBaseUrl() {
+    const runtimeUrl = window.REALM_API_BASE_URL || localStorage.getItem('realmApiBaseUrl');
+    if (runtimeUrl) {
+        return runtimeUrl.replace(/\/$/, '');
+    }
+
+    return window.location.port === '3000' ? '' : 'http://localhost:3000';
+}
+
+window.setRealmApiBaseUrl = function setRealmApiBaseUrl(url) {
+    if (!url) return;
+    const normalized = url.replace(/\/$/, '');
+    window.REALM_API_BASE_URL = normalized;
+    localStorage.setItem('realmApiBaseUrl', normalized);
+};
+
 function createApiHeaders(includeAuth = true) {
     const headers = {
         'Content-Type': 'application/json'
@@ -163,25 +179,33 @@ function createApiHeaders(includeAuth = true) {
     return headers;
 }
 
-async function apiRequest(url, options = {}) {
+async function apiRequest(path, options = {}) {
     try {
         const defaultOptions = {
             headers: createApiHeaders(options.auth !== false)
         };
-        
-        const response = await fetch(url, { ...defaultOptions, ...options });
-        const data = await response.json();
-        
-        if (!response.ok) {
-            throw new Error(data.error || `HTTP error! status: ${response.status}`);
+
+        const requestUrl = /^https?:\/\//i.test(path) ? path : `${resolveApiBaseUrl()}${path}`;
+        const response = await fetch(requestUrl, { ...defaultOptions, ...options });
+        const rawBody = await response.text();
+        let data = null;
+
+        if (rawBody) {
+            try {
+                data = JSON.parse(rawBody);
+            } catch (error) {
+                data = { error: 'Invalid JSON response from server' };
+            }
         }
-        
-        return data;
+
+        return { response, data };
     } catch (error) {
         console.error('API request failed:', error);
         throw error;
     }
 }
+
+window.apiRequest = apiRequest;
 
 // File Utilities
 function formatFileSize(bytes) {

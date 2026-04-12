@@ -1,26 +1,4 @@
 // js/app.js
-// Hide loading screen when page is ready
-document.addEventListener('DOMContentLoaded', function() {
-    // Hide loading screen after a short delay
-    setTimeout(() => {
-        const loadingScreen = document.getElementById('loading-screen');
-        if (loadingScreen) {
-            loadingScreen.classList.add('fade-out');
-            setTimeout(() => {
-                loadingScreen.style.display = 'none';
-            }, 500);
-        }
-    }, 1000); // Show loading for 1 second
-    
-    // Continue with the rest of your initialization...
-    const token = localStorage.getItem('authToken');
-    if (token) {
-        authToken = token;
-        loadUserProfile();
-    }
-
-    setupEventListeners();
-});
 
 
 let currentUser = null;
@@ -32,6 +10,9 @@ const loginForm = document.getElementById('login-form');
 const registerForm = document.getElementById('register-form');
 
 document.addEventListener('DOMContentLoaded', function() {
+    hideLoadingScreen();
+    updateServerStatus();
+
     const token = localStorage.getItem('authToken');
     if (token) {
         authToken = token;
@@ -40,6 +21,37 @@ document.addEventListener('DOMContentLoaded', function() {
 
     setupEventListeners();
 });
+
+function hideLoadingScreen() {
+    setTimeout(() => {
+        const loadingScreen = document.getElementById('loading-screen');
+        if (loadingScreen) {
+            loadingScreen.classList.add('fade-out');
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+            }, 500);
+        }
+    }, 1000);
+}
+
+async function updateServerStatus() {
+    const apiStatus = document.getElementById('apiStatus');
+    if (!apiStatus) return;
+
+    try {
+        const response = await fetch(`${getApiBaseUrl()}/api/health`);
+        if (response.ok) {
+            apiStatus.className = 'api-status online';
+            apiStatus.querySelector('.status-text').textContent = 'Server online';
+            return;
+        }
+    } catch (error) {
+        console.warn('Health check failed:', error);
+    }
+
+    apiStatus.className = 'api-status offline';
+    apiStatus.querySelector('.status-text').textContent = 'Server unreachable';
+}
 
 function setupEventListeners() {
     // Auth toggles
@@ -65,6 +77,10 @@ function setupEventListeners() {
             switchTab(e.target.dataset.tab);
         });
     });
+
+    document.getElementById('globalSearch')?.addEventListener('input', debounce((e) => {
+        handleGlobalSearch(e.target.value);
+    }, 200));
 
     // Content form submissions
     document.getElementById('hostEventForm')?.addEventListener('submit', handleCreateEvent);
@@ -100,15 +116,13 @@ async function handleLogin(e) {
     const password = document.getElementById('loginPassword').value;
 
     try {
-        const response = await fetch('/api/login', {
+        const { response, data } = await window.apiRequest('/api/login', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({ email, password }),
         });
-
-        const data = await response.json();
 
         if (response.ok) {
             authToken = data.token;
@@ -119,7 +133,7 @@ async function handleLogin(e) {
             showDashboard();
             showAlert('Login successful!', 'success');
         } else {
-            showAlert(data.error || 'Login failed', 'error');
+            showAlert(data?.error || 'Login failed', 'error');
         }
     } catch (error) {
         console.error('Login error:', error);
@@ -142,7 +156,7 @@ async function handleRegister(e) {
     };
 
     try {
-        const response = await fetch('/api/register', {
+        const { response, data } = await window.apiRequest('/api/register', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -150,24 +164,23 @@ async function handleRegister(e) {
             body: JSON.stringify(formData),
         });
 
-        const data = await response.json();
-
         if (response.ok) {
             showAlert('Account created successfully! Please login.', 'success');
             showLoginForm();
             document.getElementById('registerForm').reset();
         } else {
-            showAlert(data.error || 'Registration failed', 'error');
+            const details = Array.isArray(data?.details) ? `: ${data.details[0]}` : '';
+            showAlert((data?.error || 'Registration failed') + details, 'error');
         }
     } catch (error) {
         console.error('Registration error:', error);
-        showAlert('Network error. Please try again.', 'error');
+        showAlert('Network error. Backend may be running on a different port. Try setting window.REALM_API_BASE_URL.', 'error');
     }
 }
 
 async function loadUserProfile() {
     try {
-        const response = await fetch('/api/profile', {
+        const response = await fetch(`${getApiBaseUrl()}/api/profile`, {
             headers: {
                 'Authorization': `Bearer ${authToken}`
             }
@@ -212,7 +225,7 @@ function showDashboard() {
 
 async function loadDashboardStats() {
     try {
-        const response = await fetch('/api/dashboard/stats', {
+        const response = await fetch(`${getApiBaseUrl()}/api/dashboard/stats`, {
             headers: {
                 'Authorization': `Bearer ${authToken}`
             }
@@ -225,6 +238,15 @@ async function loadDashboardStats() {
     } catch (error) {
         console.error('Stats load error:', error);
     }
+}
+
+function getApiBaseUrl() {
+    const runtimeUrl = window.REALM_API_BASE_URL || localStorage.getItem('realmApiBaseUrl');
+    if (runtimeUrl) {
+        return runtimeUrl.replace(/\/$/, '');
+    }
+
+    return window.location.port === '3000' ? '' : 'http://localhost:3000';
 }
 
 function displayStats(stats) {
@@ -331,7 +353,7 @@ function displayEvents(events) {
     if (!eventsList) return;
 
     if (events.length === 0) {
-        eventsList.innerHTML = '<p>No events found.</p>';
+        eventsList.innerHTML = `<div class="empty-state">No events found yet. Check back soon for upcoming sessions.</div>`;
         return;
     }
 
@@ -428,7 +450,7 @@ function displayArticles(articles) {
     if (!articlesList) return;
 
     if (articles.length === 0) {
-        articlesList.innerHTML = '<p>No articles found.</p>';
+        articlesList.innerHTML = `<div class="empty-state">No articles published yet.</div>`;
         return;
     }
 
@@ -505,7 +527,7 @@ function displayQuestions(questions) {
     if (!questionsList) return;
 
     if (questions.length === 0) {
-        questionsList.innerHTML = '<p>No questions found. Be the first to ask!</p>';
+        questionsList.innerHTML = `<div class="empty-state">No questions found. Be the first to ask!</div>`;
         return;
     }
 
@@ -676,6 +698,57 @@ function displayAdminUsers(users) {
             </tbody>
         </table>
     `;
+}
+
+function debounce(fn, delay = 200) {
+    let timer;
+    return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), delay);
+    };
+}
+
+function handleGlobalSearch(query) {
+    const searchDropdown = document.getElementById('searchDropdown');
+    if (!searchDropdown) return;
+
+    const cleanedQuery = query.trim().toLowerCase();
+    if (!cleanedQuery) {
+        searchDropdown.innerHTML = '';
+        searchDropdown.style.display = 'none';
+        return;
+    }
+
+    const searchable = [
+        { label: 'Dashboard', tab: 'dashboard', icon: 'fas fa-home' },
+        { label: 'Events', tab: 'events', icon: 'fas fa-calendar' },
+        { label: 'Articles', tab: 'articles', icon: 'fas fa-newspaper' },
+        { label: 'Q&A', tab: 'qa', icon: 'fas fa-question-circle' },
+        { label: 'Profile', tab: 'profile', icon: 'fas fa-user' }
+    ];
+
+    const matches = searchable.filter(item => item.label.toLowerCase().includes(cleanedQuery));
+    if (matches.length === 0) {
+        searchDropdown.innerHTML = '<div class="search-item">No results found</div>';
+        searchDropdown.style.display = 'block';
+        return;
+    }
+
+    searchDropdown.innerHTML = matches
+        .map(item => `<button type="button" class="search-item" data-target-tab="${item.tab}">
+            <i class="${item.icon}"></i> ${item.label}
+        </button>`)
+        .join('');
+    searchDropdown.style.display = 'block';
+
+    searchDropdown.querySelectorAll('.search-item[data-target-tab]').forEach((button) => {
+        button.addEventListener('click', () => {
+            switchTab(button.dataset.targetTab);
+            searchDropdown.innerHTML = '';
+            searchDropdown.style.display = 'none';
+            document.getElementById('globalSearch').value = '';
+        });
+    });
 }
 
 async function verifyUser(userId) {
