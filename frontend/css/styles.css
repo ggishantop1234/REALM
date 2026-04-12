@@ -44,31 +44,6 @@ body {
     margin-bottom: 0.5rem;
 }
 
-.api-status {
-    margin-top: 1rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    background: rgba(255, 255, 255, 0.18);
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #ffd166;
-}
-
-.api-status.online .status-dot {
-    background: #22c55e;
-}
-
-.api-status.offline .status-dot {
-    background: #ef4444;
-}
 
 .auth-form {
     background: white;
@@ -90,6 +65,10 @@ body {
     text-align: center;
 }
 
+.input-group {
+    position: relative;
+}
+
 .auth-form input,
 .auth-form select {
     width: 100%;
@@ -100,7 +79,7 @@ body {
     font-size: 16px;
 }
 
-.auth-form button {
+.auth-form .auth-btn {
     width: 100%;
     padding: 12px;
     background: #667eea;
@@ -112,7 +91,7 @@ body {
     transition: background-color 0.3s;
 }
 
-.auth-form button:hover {
+.auth-form .auth-btn:hover {
     background: #5a67d8;
 }
 
@@ -287,6 +266,7 @@ body {
 .search-item:hover {
     background: #f5f7ff;
 }
+
 
 .recent-activities {
     background: white;
@@ -884,6 +864,37 @@ body {
     align-items: center;
     justify-content: center;
     gap: var(--spacing-xs);
+}
+
+.api-status {
+    margin: var(--spacing-md) auto 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    min-width: 220px;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: var(--font-size-sm);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fbbf24;
+    flex-shrink: 0;
+}
+
+.api-status.online .status-dot {
+    background: #22c55e;
+}
+
+.api-status.offline .status-dot {
+    background: #ef4444;
 }
 
 .auth-form {
