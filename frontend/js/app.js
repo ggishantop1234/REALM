@@ -3,9 +3,6 @@
 
 let currentUser = null;
 let authToken = null;
-const API_BASE_URL = window.REALM_API_BASE_URL
-    || localStorage.getItem('realmApiBaseUrl')
-    || (window.location.port === '3000' ? '' : 'http://localhost:3000');
 
 const authPage = document.getElementById('auth-page');
 const dashboardPage = document.getElementById('dashboard-page');
@@ -42,7 +39,7 @@ async function updateServerStatus() {
     if (!apiStatus) return;
 
     try {
-        const response = await fetch(`${API_BASE_URL}/api/health`);
+        const response = await fetch(`${getApiBaseUrl()}/api/health`);
         if (response.ok) {
             apiStatus.className = 'api-status online';
             apiStatus.querySelector('.status-text').textContent = 'Server online';
@@ -119,7 +116,7 @@ async function handleLogin(e) {
     const password = document.getElementById('loginPassword').value;
 
     try {
-        const { response, data } = await apiRequest('/api/login', {
+        const { response, data } = await window.apiRequest('/api/login', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -159,7 +156,7 @@ async function handleRegister(e) {
     };
 
     try {
-        const { response, data } = await apiRequest('/api/register', {
+        const { response, data } = await window.apiRequest('/api/register', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -183,7 +180,7 @@ async function handleRegister(e) {
 
 async function loadUserProfile() {
     try {
-        const response = await fetch(`${API_BASE_URL}/api/profile`, {
+        const response = await fetch(`${getApiBaseUrl()}/api/profile`, {
             headers: {
                 'Authorization': `Bearer ${authToken}`
             }
@@ -228,7 +225,7 @@ function showDashboard() {
 
 async function loadDashboardStats() {
     try {
-        const response = await fetch(`${API_BASE_URL}/api/dashboard/stats`, {
+        const response = await fetch(`${getApiBaseUrl()}/api/dashboard/stats`, {
             headers: {
                 'Authorization': `Bearer ${authToken}`
             }
@@ -243,16 +240,13 @@ async function loadDashboardStats() {
     }
 }
 
-async function apiRequest(path, options = {}) {
-    const response = await fetch(`${API_BASE_URL}${path}`, options);
-    const contentType = response.headers.get('content-type') || '';
-
-    let data = null;
-    if (contentType.includes('application/json')) {
-        data = await response.json();
+function getApiBaseUrl() {
+    const runtimeUrl = window.REALM_API_BASE_URL || localStorage.getItem('realmApiBaseUrl');
+    if (runtimeUrl) {
+        return runtimeUrl.replace(/\/$/, '');
     }
 
-    return { response, data };
+    return window.location.port === '3000' ? '' : 'http://localhost:3000';
 }
 
 function displayStats(stats) {

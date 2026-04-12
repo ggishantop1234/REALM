@@ -151,9 +151,21 @@ function removeFromStorage(key) {
 }
 
 // API Utilities
-const UTILS_API_BASE_URL = window.REALM_API_BASE_URL
-    || localStorage.getItem('realmApiBaseUrl')
-    || (window.location.port === '3000' ? '' : 'http://localhost:3000');
+function resolveApiBaseUrl() {
+    const runtimeUrl = window.REALM_API_BASE_URL || localStorage.getItem('realmApiBaseUrl');
+    if (runtimeUrl) {
+        return runtimeUrl.replace(/\/$/, '');
+    }
+
+    return window.location.port === '3000' ? '' : 'http://localhost:3000';
+}
+
+window.setRealmApiBaseUrl = function setRealmApiBaseUrl(url) {
+    if (!url) return;
+    const normalized = url.replace(/\/$/, '');
+    window.REALM_API_BASE_URL = normalized;
+    localStorage.setItem('realmApiBaseUrl', normalized);
+};
 
 function createApiHeaders(includeAuth = true) {
     const headers = {
@@ -173,7 +185,8 @@ async function apiRequest(path, options = {}) {
             headers: createApiHeaders(options.auth !== false)
         };
 
-        const response = await fetch(`${UTILS_API_BASE_URL}${path}`, { ...defaultOptions, ...options });
+        const requestUrl = /^https?:\/\//i.test(path) ? path : `${resolveApiBaseUrl()}${path}`;
+        const response = await fetch(requestUrl, { ...defaultOptions, ...options });
         const rawBody = await response.text();
         let data = null;
 
@@ -191,6 +204,8 @@ async function apiRequest(path, options = {}) {
         throw error;
     }
 }
+
+window.apiRequest = apiRequest;
 
 // File Utilities
 function formatFileSize(bytes) {
