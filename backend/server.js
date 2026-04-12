@@ -45,8 +45,6 @@ app.use(morgan('combined'));
 // CORS with proper configuration
 const allowedProductionOrigins = ['https://yourdomain.com', 'https://www.yourdomain.com'];
 
-const devOriginPattern = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-
 app.use(cors({
     origin: (origin, callback) => {
         // Allow non-browser clients (curl/postman) and same-origin requests
@@ -61,12 +59,8 @@ app.use(cors({
             return callback(new Error('CORS not allowed for this origin'));
         }
 
-        // In development allow localhost/127.0.0.1 on any port (e.g. 3000, 5500, 5173)
-        if (devOriginPattern.test(origin)) {
-            return callback(null, true);
-        }
-
-        return callback(new Error('CORS not allowed for this origin'));
+        // In development, allow all origins to avoid local tooling/CORS friction.
+        return callback(null, true);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
