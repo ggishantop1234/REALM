@@ -2833,6 +2833,32 @@ textarea:focus-visible {
     }
 }
 
+@media (max-width: 768px) {
+    .main-content { padding: 1.1rem; }
+    .content-header h1 { font-size: 1.45rem; }
+    .stats-grid { gap: 0.9rem; }
+    .stat-card { padding: 1.1rem; }
+    .glass-actions, .header-actions { flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+    body::before, body::after { width: 16rem; height: 16rem; filter: blur(55px); }
+    .auth-form { border-radius: 1.25rem; }
+    .notification-dropdown { width: min(320px, calc(100vw - 2rem)); right: -3.5rem; }
+    .modal-content { width: calc(100vw - 2rem); max-height: calc(100vh - 2rem); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .navbar, .sidebar, .stat-card, .quick-actions, .content-card,
+    .form-card, .profile-card, .event-card, .article-card, .question-card,
+    .analytics-card, .modal-content, .notification-dropdown, .user-dropdown,
+    .search-dropdown, .toast, .auth-form {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--surface);
+    }
+}
+
 /* Print Styles */
 @media print {
     .navbar,
