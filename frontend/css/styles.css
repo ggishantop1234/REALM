@@ -2271,6 +2271,229 @@ body {
     }
 }
 
+/* Visual refinement: calmer surfaces, stronger hierarchy, and consistent rhythm. */
+:root {
+    --primary-color: #5b5ce2;
+    --primary-dark: #4546bd;
+    --primary-light: #818cf8;
+    --secondary-color: #7c3aed;
+    --accent-color: #22c55e;
+    --background: #f4f6fb;
+    --surface: #ffffff;
+    --surface-variant: #f8f9fd;
+    --text-primary: #172033;
+    --text-secondary: #667085;
+    --text-disabled: #98a2b3;
+    --border-color: #e6e9f2;
+    --border-light: #f0f2f7;
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04), 0 2px 8px rgba(16, 24, 40, 0.04);
+    --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
+    --shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.12);
+    --border-radius-md: 0.7rem;
+    --border-radius-lg: 0.95rem;
+    --border-radius-xl: 1.25rem;
+}
+
+body {
+    letter-spacing: -0.01em;
+}
+
+.auth-background {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(129, 140, 248, 0.28), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.24), transparent 32%),
+        linear-gradient(135deg, #4f46c8 0%, #6d3ca8 100%);
+}
+
+.auth-background::before {
+    opacity: 0.45;
+}
+
+.auth-header {
+    margin-bottom: 1.75rem;
+}
+
+.auth-header h1 {
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    letter-spacing: -0.04em;
+}
+
+.auth-header p {
+    font-size: 0.95rem;
+    opacity: 0.82;
+}
+
+.auth-form {
+    max-width: 460px;
+    padding: clamp(1.5rem, 4vw, 2.35rem);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 24px 70px rgba(25, 20, 70, 0.2);
+}
+
+.form-header h2,
+.content-header h1 {
+    letter-spacing: -0.035em;
+}
+
+.input-group {
+    margin-bottom: 1rem;
+}
+
+.input-group input,
+.input-group select,
+.search-box input {
+    min-height: 3.15rem;
+    border-width: 1px;
+    box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.02);
+}
+
+.input-group input:hover,
+.input-group select:hover {
+    border-color: #c8cde0;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.search-box input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(91, 92, 226, 0.12);
+}
+
+.auth-btn {
+    min-height: 3.15rem;
+    box-shadow: 0 8px 18px rgba(91, 92, 226, 0.2);
+}
+
+.navbar {
+    min-height: 4.5rem;
+    padding: 0.75rem clamp(1rem, 3vw, 2rem);
+    box-shadow: 0 1px 0 var(--border-color), 0 4px 16px rgba(16, 24, 40, 0.03);
+}
+
+.nav-brand {
+    letter-spacing: -0.03em;
+}
+
+.main-content {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.content-header {
+    margin-bottom: 1.5rem;
+}
+
+.content-header h1 {
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
+}
+
+.stat-card,
+.quick-actions,
+.content-card,
+.form-card,
+.profile-card,
+.event-card,
+.article-card,
+.question-card {
+    box-shadow: var(--shadow-sm);
+    border-color: var(--border-color);
+}
+
+.stat-card:hover,
+.content-card:hover,
+.event-card:hover,
+.article-card:hover,
+.question-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(91, 92, 226, 0.22);
+}
+
+.stat-card {
+    padding: 1.35rem 1.5rem;
+}
+
+.stat-number {
+    letter-spacing: -0.045em;
+}
+
+.sidebar {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+}
+
+.nav-section {
+    margin-bottom: 1.4rem;
+}
+
+.nav-link {
+    padding: 0.72rem 0.85rem;
+    font-size: 0.92rem;
+}
+
+.nav-link.active {
+    box-shadow: 0 6px 14px rgba(91, 92, 226, 0.18);
+}
+
+.btn {
+    min-height: 2.7rem;
+    border-radius: 0.7rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.empty-state,
+.error-state {
+    border-radius: var(--border-radius-lg);
+    padding: 2.5rem 1.5rem;
+    border: 1px dashed var(--border-color);
+    background: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 768px) {
+    .auth-container {
+        padding: 1rem;
+    }
+
+    .navbar {
+        min-height: 4rem;
+    }
+
+    .nav-brand {
+        font-size: 1.1rem;
+    }
+
+    .nav-right {
+        gap: 0.35rem;
+    }
+
+    .user-avatar span {
+        display: none;
+    }
+
+    .content-header h1 {
+        line-height: 1.25;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-form {
+        padding: 1.25rem;
+        border-radius: 1rem;
+    }
+
+    .auth-header {
+        margin-bottom: 1.25rem;
+    }
+
+    .auth-header h1 {
+        font-size: 2rem;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+}
+
 /* Print Styles */
 @media print {
     .navbar,
