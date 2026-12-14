@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: realm-web
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: realm-db
+          property: connectionString
+      - key: DB_SSL
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+
+databases:
+  - name: realm-db
+    plan: free
+    region: oregon
+    databaseName: realm
+    user: realm
+    postgresMajorVersion: '18'
