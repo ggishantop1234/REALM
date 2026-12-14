@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: realm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: realm
+      POSTGRES_PASSWORD: realm_dev_password
+      POSTGRES_DB: realm
+    ports:
+      - "5432:5432"
+    volumes:
+      - realm_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U realm -d realm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  realm_pgdata:

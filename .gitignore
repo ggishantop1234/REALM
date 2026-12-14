@@ -1,0 +1,18 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Temporary / backup / log files
+database/*.tmp
+backups/*
+!backups/.gitkeep
+*.log
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db

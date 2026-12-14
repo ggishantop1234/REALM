@@ -26,11 +26,7 @@
             <div class="auth-container">
                 <div class="auth-header">
                     <h1><i class="fas fa-graduation-cap"></i> REALM</h1>
-                    <p>Alumni-Student Connection Platform</p>
-                    <p class="admin-hint">
-                        <i class="fas fa-info-circle"></i> 
-                        Demo Admin: admin@realm.com / admin123
-                    </p>
+                    <p>Alumni-Student Connection &amp; Mentorship Platform</p>
                 </div>
 
                 <!-- Login Form -->
@@ -42,12 +38,12 @@
                     <form id="loginForm">
                         <div class="input-group">
                             <i class="fas fa-envelope"></i>
-                            <input type="email" id="loginEmail" placeholder="Email address" required>
+                            <input type="email" id="loginEmail" placeholder="Email address" autocomplete="email" required>
                         </div>
                         <div class="input-group">
                             <i class="fas fa-lock"></i>
-                            <input type="password" id="loginPassword" placeholder="Password" required>
-                            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                            <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+                            <button type="button" class="toggle-password" data-password-target="loginPassword" aria-label="Toggle password visibility">
                                 <i class="fas fa-eye"></i>
                             </button>
                         </div>
@@ -55,17 +51,16 @@
                             <label class="checkbox-container">
                                 <input type="checkbox" id="rememberMe">
                                 <span class="checkmark"></span>
-                                Remember me
+                                Remember me (30 days)
                             </label>
-                            <a href="#" class="forgot-password">Forgot password?</a>
                         </div>
-                        <button type="submit" class="auth-btn">
+                        <button type="submit" class="auth-btn" id="loginSubmitBtn">
                             <i class="fas fa-sign-in-alt"></i>
                             Sign In
                         </button>
                     </form>
                     <div class="form-footer">
-                        <p>New to Realm? <a href="#" id="showRegister">Create Account</a></p>
+                        <p>New to REALM? <a href="#" id="showRegister">Create Account</a></p>
                     </div>
                 </div>
 
@@ -79,23 +74,23 @@
                         <div class="form-row">
                             <div class="input-group">
                                 <i class="fas fa-user"></i>
-                                <input type="text" id="regFullName" placeholder="Full Name" required>
+                                <input type="text" id="regFullName" placeholder="Full Name" autocomplete="name" required minlength="2" maxlength="150">
                             </div>
                         </div>
-                        
+
                         <div class="input-group">
                             <i class="fas fa-envelope"></i>
-                            <input type="email" id="regEmail" placeholder="Email address" required>
+                            <input type="email" id="regEmail" placeholder="Email address" autocomplete="email" required>
                         </div>
-                        
+
                         <div class="input-group">
                             <i class="fas fa-lock"></i>
-                            <input type="password" id="regPassword" placeholder="Password (min 6 characters)" required minlength="6">
-                            <button type="button" class="toggle-password" onclick="togglePassword('regPassword')">
+                            <input type="password" id="regPassword" placeholder="Password (8+ chars, upper, lower, digit)" autocomplete="new-password" required minlength="8">
+                            <button type="button" class="toggle-password" data-password-target="regPassword" aria-label="Toggle password visibility">
                                 <i class="fas fa-eye"></i>
                             </button>
                         </div>
-                        
+
                         <div class="input-group">
                             <i class="fas fa-user-graduate"></i>
                             <select id="regUserType" required>
@@ -104,30 +99,30 @@
                                 <option value="alumni">Alumni</option>
                             </select>
                         </div>
-                        
+
                         <div class="form-row">
                             <div class="input-group">
                                 <i class="fas fa-book"></i>
-                                <input type="text" id="regCourse" placeholder="Course (e.g., B.Tech)" required>
+                                <input type="text" id="regCourse" placeholder="Course (e.g., B.Tech)" required minlength="2">
                             </div>
                             <div class="input-group">
                                 <i class="fas fa-code-branch"></i>
-                                <input type="text" id="regBranch" placeholder="Branch (e.g., CSE)" required>
+                                <input type="text" id="regBranch" placeholder="Branch (e.g., CSE)" required minlength="2">
                             </div>
                         </div>
-                        
+
                         <div class="form-row">
                             <div class="input-group">
                                 <i class="fas fa-calendar"></i>
-                                <input type="number" id="regYear" placeholder="Year" required min="2000" max="2030">
+                                <input type="number" id="regYear" placeholder="Year" required min="1950" max="2100">
                             </div>
                             <div class="input-group">
                                 <i class="fas fa-id-card"></i>
-                                <input type="text" id="regEnrollment" placeholder="Enrollment Number" required>
+                                <input type="text" id="regEnrollment" placeholder="Enrollment Number" required minlength="2">
                             </div>
                         </div>
-                        
-                        <button type="submit" class="auth-btn">
+
+                        <button type="submit" class="auth-btn" id="registerSubmitBtn">
                             <i class="fas fa-user-plus"></i>
                             Create Account
                         </button>
@@ -150,39 +145,39 @@
                     REALM
                 </div>
             </div>
-            
+
             <div class="nav-center">
                 <div class="search-container">
                     <div class="search-box">
                         <i class="fas fa-search"></i>
-                        <input type="text" id="globalSearch" placeholder="Search students, events, questions..." autocomplete="off">
+                        <input type="text" id="globalSearch" placeholder="Search alumni, events, articles, questions..." autocomplete="off">
                         <div class="search-dropdown" id="searchDropdown"></div>
                     </div>
                 </div>
             </div>
-            
+
             <div class="nav-right">
-                <button class="theme-toggle" onclick="toggleTheme()">
+                <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Toggle theme">
                     <i class="fas fa-moon"></i>
                 </button>
-                
+
                 <div class="notification-container">
-                    <button class="notification-btn" onclick="toggleNotifications()">
+                    <button type="button" class="notification-btn" id="notificationBtn" aria-label="Notifications">
                         <i class="fas fa-bell"></i>
                         <span class="notification-count" id="notificationCount">0</span>
                     </button>
                     <div class="notification-dropdown" id="notificationDropdown"></div>
                 </div>
-                
+
                 <div class="user-menu">
-                    <button class="user-avatar" onclick="toggleUserMenu()">
-                        <img id="userAvatarImg" src="https://via.placeholder.com/40" alt="User">
+                    <button type="button" class="user-avatar" id="userMenuBtn">
+                        <img id="userAvatarImg" src="" alt="User avatar">
                         <span id="userName">User</span>
                         <i class="fas fa-chevron-down"></i>
                     </button>
                     <div class="user-dropdown" id="userDropdown">
                         <a href="#" data-tab="profile"><i class="fas fa-user"></i> My Profile</a>
-                        <a href="#" onclick="showSettings()"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" id="openSettingsBtn"><i class="fas fa-cog"></i> Settings</a>
                         <hr>
                         <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
                     </div>
@@ -195,11 +190,11 @@
             <aside class="sidebar" id="sidebar">
                 <div class="sidebar-header">
                     <h3>Navigation</h3>
-                    <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <button type="button" class="sidebar-toggle" id="sidebarToggleBtn" aria-label="Toggle sidebar">
                         <i class="fas fa-bars"></i>
                     </button>
                 </div>
-                
+
                 <nav class="sidebar-nav">
                     <ul class="nav-links">
                         <li>
@@ -208,9 +203,9 @@
                                 <span>Dashboard</span>
                             </a>
                         </li>
-                        
+
                         <!-- Student Navigation -->
-                        <li class="nav-section" id="student-links" style="display: none;">
+                        <li class="nav-section" id="student-links">
                             <div class="nav-section-header">Student Zone</div>
                             <ul>
                                 <li><a href="#" data-tab="mentorship" class="nav-link">
@@ -223,7 +218,7 @@
                                     <i class="fas fa-newspaper"></i><span>Read Articles</span>
                                 </a></li>
                                 <li><a href="#" data-tab="qa" class="nav-link">
-                                    <i class="fas fa-question-circle"></i><span>Q&A Board</span>
+                                    <i class="fas fa-question-circle"></i><span>Q&amp;A Board</span>
                                 </a></li>
                                 <li><a href="#" data-tab="office-hours-student" class="nav-link">
                                     <i class="fas fa-clock"></i><span>Book Office Hours</span>
@@ -233,9 +228,9 @@
                                 </a></li>
                             </ul>
                         </li>
-                        
+
                         <!-- Alumni Navigation -->
-                        <li class="nav-section" id="alumni-links" style="display: none;">
+                        <li class="nav-section" id="alumni-links">
                             <div class="nav-section-header">Alumni Zone</div>
                             <ul>
                                 <li><a href="#" data-tab="office-hours" class="nav-link">
@@ -248,7 +243,7 @@
                                     <i class="fas fa-edit"></i><span>Write Article</span>
                                 </a></li>
                                 <li><a href="#" data-tab="qa" class="nav-link">
-                                    <i class="fas fa-question-circle"></i><span>Q&A Board</span>
+                                    <i class="fas fa-question-circle"></i><span>Q&amp;A Board</span>
                                 </a></li>
                                 <li><a href="#" data-tab="my-events" class="nav-link">
                                     <i class="fas fa-calendar-check"></i><span>My Events</span>
@@ -256,11 +251,17 @@
                                 <li><a href="#" data-tab="mentorship-manage" class="nav-link">
                                     <i class="fas fa-handshake"></i><span>Manage Mentorship</span>
                                 </a></li>
+                                <li><a href="#" data-tab="events" class="nav-link">
+                                    <i class="fas fa-calendar"></i><span>Browse Events</span>
+                                </a></li>
+                                <li><a href="#" data-tab="articles" class="nav-link">
+                                    <i class="fas fa-newspaper"></i><span>Browse Articles</span>
+                                </a></li>
                             </ul>
                         </li>
-                        
+
                         <!-- Admin Navigation -->
-                        <li class="nav-section" id="admin-links" style="display: none;">
+                        <li class="nav-section" id="admin-links">
                             <div class="nav-section-header">Admin Panel</div>
                             <ul>
                                 <li><a href="#" data-tab="admin-overview" class="nav-link">
@@ -276,7 +277,7 @@
                                     <i class="fas fa-file-alt"></i><span>Content Management</span>
                                 </a></li>
                                 <li><a href="#" data-tab="admin-analytics" class="nav-link">
-                                    <i class="fas fa-analytics"></i><span>Analytics</span>
+                                    <i class="fas fa-chart-bar"></i><span>Analytics</span>
                                 </a></li>
                                 <li><a href="#" data-tab="admin-settings" class="nav-link">
                                     <i class="fas fa-cogs"></i><span>System Settings</span>
@@ -292,32 +293,22 @@
                 <!-- Dashboard Tab -->
                 <div id="dashboard-tab" class="tab-content active">
                     <div class="content-header">
-                        <h1>
-                            <i class="fas fa-home"></i>
-                            Dashboard
-                        </h1>
-                        <p>Welcome back! Here's what's happening in your network.</p>
-                    </div>
-                    
-                    <!-- Stats Grid -->
-                    <div class="stats-grid" id="statsGrid">
-                        <!-- Dynamic stats will load here -->
-                    </div>
-                    
-                    <!-- Quick Actions -->
-                    <div class="quick-actions" id="quickActions">
-                        <h3><i class="fas fa-zap"></i> Quick Actions</h3>
-                        <div class="action-grid">
-                            <!-- Dynamic quick actions will load here -->
+                        <div>
+                            <h1><i class="fas fa-home"></i> Dashboard</h1>
+                            <p id="dashboardSubtitle">Welcome back! Here's what's happening in your network.</p>
                         </div>
                     </div>
-                    
-                    <!-- Recent Activities -->
+
+                    <div class="stats-grid" id="statsGrid"></div>
+
+                    <div class="quick-actions" id="quickActions">
+                        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                        <div class="action-grid" id="quickActionGrid"></div>
+                    </div>
+
                     <div class="activity-feed">
                         <h3><i class="fas fa-stream"></i> Recent Activities</h3>
-                        <div id="recentActivities" class="activity-list">
-                            <!-- Dynamic activities will load here -->
-                        </div>
+                        <div id="recentActivities" class="activity-list"></div>
                     </div>
                 </div>
 
@@ -325,20 +316,16 @@
                 <div id="profile-tab" class="tab-content">
                     <div class="content-header">
                         <h1><i class="fas fa-user"></i> My Profile</h1>
-                        <button class="btn btn-primary" onclick="editProfile()">
+                        <button type="button" class="btn btn-primary" id="editProfileBtn">
                             <i class="fas fa-edit"></i> Edit Profile
                         </button>
                     </div>
-                    
+
                     <div class="profile-layout">
                         <div class="profile-sidebar">
                             <div class="profile-card">
                                 <div class="profile-image-container">
-                                    <img id="profileImage" src="https://via.placeholder.com/150" alt="Profile">
-                                    <button class="change-image-btn" onclick="changeProfileImage()">
-                                        <i class="fas fa-camera"></i>
-                                    </button>
-                                    <input type="file" id="profileImageInput" style="display: none;" accept="image/*">
+                                    <img id="profileImage" src="" alt="Profile avatar">
                                 </div>
                                 <h2 id="profileFullName">Loading...</h2>
                                 <p id="profileRole">Loading...</p>
@@ -346,16 +333,16 @@
                                     <span class="status-badge">Verification Pending</span>
                                 </div>
                             </div>
-                            
+
                             <div class="profile-stats">
-                                <h4>Profile Stats</h4>
+                                <h4>Activity Summary</h4>
                                 <div class="stat-item">
-                                    <span class="label">Profile Views</span>
-                                    <span class="value">12</span>
+                                    <span class="label">Events Registered</span>
+                                    <span class="value" id="profileStatEvents">0</span>
                                 </div>
                                 <div class="stat-item">
                                     <span class="label">Connections</span>
-                                    <span class="value">8</span>
+                                    <span class="value" id="profileStatConnections">0</span>
                                 </div>
                                 <div class="stat-item">
                                     <span class="label">Member Since</span>
@@ -363,21 +350,20 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="profile-main">
-                            <div id="profileContainer" class="profile-sections">
-                                <!-- Profile content will load here -->
-                            </div>
+                            <div id="profileContainer" class="profile-sections"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Events Tab with Enhanced UI -->
+                <!-- Browse Events Tab -->
                 <div id="events-tab" class="tab-content">
                     <div class="content-header">
                         <h1><i class="fas fa-calendar"></i> Browse Events</h1>
                         <div class="header-actions">
                             <div class="filter-controls">
+                                <input type="text" id="eventSearchInput" class="filter-input" placeholder="Search events...">
                                 <select id="eventTypeFilter" class="filter-select">
                                     <option value="">All Types</option>
                                     <option value="workshop">Workshop</option>
@@ -385,53 +371,337 @@
                                     <option value="networking">Networking</option>
                                     <option value="ama">AMA Session</option>
                                 </select>
-                                <button class="btn btn-secondary" onclick="toggleEventFilters()">
-                                    <i class="fas fa-filter"></i> Filters
+                                <button type="button" class="btn btn-secondary" id="toggleEventFiltersBtn">
+                                    <i class="fas fa-filter"></i> Date Filters
                                 </button>
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="events-container">
-                        <div class="events-filters" id="eventsFilters" style="display: none;">
-                            <h4>Filter Events</h4>
+                        <div class="events-filters" id="eventsFilters">
+                            <h4>Filter Events by Date</h4>
                             <div class="filter-group">
-                                <label>Date Range</label>
+                                <label for="eventDateFrom">From</label>
                                 <input type="date" id="eventDateFrom" class="filter-input">
+                                <label for="eventDateTo">To</label>
                                 <input type="date" id="eventDateTo" class="filter-input">
                             </div>
                             <div class="filter-actions">
-                                <button class="btn btn-primary" onclick="applyEventFilters()">Apply</button>
-                                <button class="btn btn-secondary" onclick="clearEventFilters()">Clear</button>
+                                <button type="button" class="btn btn-primary" id="applyEventFiltersBtn">Apply</button>
+                                <button type="button" class="btn btn-secondary" id="clearEventFiltersBtn">Clear</button>
                             </div>
                         </div>
-                        
-                        <div id="eventsList" class="events-grid">
-                            <!-- Events will load here -->
-                        </div>
-                        
-                        <div class="load-more-container">
-                            <button id="loadMoreEvents" class="btn btn-outline" style="display: none;">
-                                Load More Events
-                            </button>
-                        </div>
+
+                        <div id="eventsList" class="events-grid"></div>
+                        <div id="eventsPagination" class="pagination-bar"></div>
                     </div>
                 </div>
 
-                <!-- Add more enhanced tabs here... -->
+                <!-- Read Articles Tab -->
+                <div id="articles-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-newspaper"></i> Knowledge Articles</h1>
+                        <div class="header-actions">
+                            <div class="filter-controls">
+                                <input type="text" id="articleSearchInput" class="filter-input" placeholder="Search articles...">
+                                <input type="text" id="articleTagFilter" class="filter-input" placeholder="Filter by tag...">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="articlesList" class="content-list"></div>
+                    <div id="articlesPagination" class="pagination-bar"></div>
+                </div>
+
+                <!-- Q&A Board Tab -->
+                <div id="qa-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-question-circle"></i> Q&amp;A Board</h1>
+                        <div class="header-actions">
+                            <div class="filter-controls">
+                                <input type="text" id="qaSearchInput" class="filter-input" placeholder="Search questions...">
+                                <label class="checkbox-inline">
+                                    <input type="checkbox" id="qaUnansweredOnly"> Unanswered only
+                                </label>
+                                <button type="button" class="btn btn-primary" id="askQuestionBtn">
+                                    <i class="fas fa-plus"></i> Ask Question
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="askQuestionForm" class="form-card is-hidden">
+                        <h3>Ask the Community</h3>
+                        <form id="questionForm" class="content-form">
+                            <input type="text" id="questionTitle" placeholder="Question title (min 5 chars)" required minlength="5" maxlength="250">
+                            <textarea id="questionContent" rows="4" placeholder="Describe your question clearly (min 10 chars)..." required minlength="10"></textarea>
+                            <input type="text" id="questionTags" placeholder="Tags (comma separated, e.g., career, dsa, internship)">
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Post Question</button>
+                                <button type="button" class="btn btn-secondary" id="cancelQuestion">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="questionsList" class="content-list"></div>
+                    <div id="questionsPagination" class="pagination-bar"></div>
+                </div>
+
+                <!-- Student: Request Mentorship Tab -->
+                <div id="mentorship-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-handshake"></i> Mentorship</h1>
+                        <div class="header-actions">
+                            <input type="text" id="mentorSearchInput" class="filter-input" placeholder="Search verified mentors...">
+                        </div>
+                    </div>
+                    <div class="split-sections">
+                        <section class="section-block">
+                            <h3>Available Verified Alumni Mentors</h3>
+                            <div id="mentorshipAlumniList" class="content-list"></div>
+                        </section>
+                        <section class="section-block">
+                            <h3>My Mentorship Requests</h3>
+                            <div id="studentMentorshipRequests" class="content-list"></div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- Student: Book Office Hours Tab -->
+                <div id="office-hours-student-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-clock"></i> Book Office Hours</h1>
+                        <button type="button" class="btn btn-secondary" id="refreshStudentOfficeHoursBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div id="studentOfficeHoursList" class="content-list"></div>
+                </div>
+
+                <!-- Student: Alumni Network Tab -->
+                <div id="network-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-users"></i> Alumni Network</h1>
+                        <div class="header-actions">
+                            <input type="text" id="networkSearchInput" class="filter-input" placeholder="Search by name, branch, skills...">
+                        </div>
+                    </div>
+                    <div id="alumniNetworkList" class="events-grid"></div>
+                </div>
+
+                <!-- Alumni: Set Office Hours Tab -->
+                <div id="office-hours-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-clock"></i> Set Office Hours</h1>
+                    </div>
+                    <div class="form-card">
+                        <h3>Create Office Hours Slot</h3>
+                        <form id="officeHoursForm" class="content-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ohDate">Date</label>
+                                    <input type="date" id="ohDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ohStartTime">Start Time</label>
+                                    <input type="time" id="ohStartTime" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ohEndTime">End Time</label>
+                                    <input type="time" id="ohEndTime" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ohMaxBookings">Max Bookings</label>
+                                    <input type="number" id="ohMaxBookings" value="1" min="1" max="50" required>
+                                </div>
+                            </div>
+                            <textarea id="ohDescription" rows="2" placeholder="Topics you can help with (e.g., resume review, interview prep)"></textarea>
+                            <button type="submit" class="btn btn-primary">Create Office Hours Slot</button>
+                        </form>
+                    </div>
+                    <h3 class="subsection-title">My Scheduled Slots</h3>
+                    <div id="alumniOfficeHoursList" class="content-list"></div>
+                </div>
+
+                <!-- Alumni: Host Event Tab -->
+                <div id="host-events-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-plus-circle"></i> Host Event</h1>
+                    </div>
+                    <div class="form-card">
+                        <form id="hostEventForm" class="content-form">
+                            <input type="text" id="eventTitle" placeholder="Event Title" required minlength="3" maxlength="200">
+                            <textarea id="eventDescription" rows="4" placeholder="Event description and agenda (min 10 chars)" required minlength="10"></textarea>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="eventDate">Date</label>
+                                    <input type="date" id="eventDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="eventTime">Time</label>
+                                    <input type="time" id="eventTime" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="eventType">Type</label>
+                                    <select id="eventType" required>
+                                        <option value="workshop">Workshop</option>
+                                        <option value="webinar">Webinar</option>
+                                        <option value="networking">Networking</option>
+                                        <option value="ama">AMA Session</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="maxParticipants">Max Participants</label>
+                                    <input type="number" id="maxParticipants" value="50" min="1" max="10000" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="eventLocation" placeholder="Location (e.g., Virtual / Zoom / Auditorium)">
+                                <input type="text" id="eventTags" placeholder="Tags (comma separated)">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Create Event</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Alumni: Write Article Tab -->
+                <div id="write-article-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-edit"></i> Write Article</h1>
+                    </div>
+                    <div class="form-card">
+                        <form id="writeArticleForm" class="content-form">
+                            <input type="text" id="articleTitle" placeholder="Article Title" required minlength="3" maxlength="250">
+                            <input type="text" id="articleTags" placeholder="Tags (comma separated, e.g., career, engineering)">
+                            <textarea id="articleContent" rows="10" placeholder="Share your insights and experience (min 20 chars)..." required minlength="20"></textarea>
+                            <button type="submit" class="btn btn-primary">Publish Article</button>
+                        </form>
+                    </div>
+                    <h3 class="subsection-title">My Published Articles</h3>
+                    <div id="myArticlesList" class="content-list"></div>
+                </div>
+
+                <!-- Alumni: My Events Tab -->
+                <div id="my-events-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-calendar-check"></i> My Hosted Events</h1>
+                    </div>
+                    <div id="myEventsList" class="events-grid"></div>
+                </div>
+
+                <!-- Alumni: Manage Mentorship Tab -->
+                <div id="mentorship-manage-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-handshake"></i> Manage Mentorship Requests</h1>
+                    </div>
+                    <div id="alumniMentorshipList" class="content-list"></div>
+                </div>
+
+                <!-- Admin: Overview Tab -->
+                <div id="admin-overview-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-chart-line"></i> Admin Overview</h1>
+                    </div>
+                    <div id="adminOverviewStats" class="stats-grid"></div>
+                    <div class="form-card">
+                        <h3>Broadcast Platform Notification</h3>
+                        <form id="adminNotifyForm" class="content-form">
+                            <input type="text" id="notifyTitle" placeholder="Notification Title" required minlength="2" maxlength="200">
+                            <textarea id="notifyMessage" rows="3" placeholder="Message to users..." required minlength="2" maxlength="2000"></textarea>
+                            <div class="form-row">
+                                <select id="notifyTarget">
+                                    <option value="">All Non-Admin Users</option>
+                                    <option value="student">Students Only</option>
+                                    <option value="alumni">Alumni Only</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary">Send Notification</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Admin: User Management Tab -->
+                <div id="admin-users-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-users-cog"></i> User Management</h1>
+                        <div class="header-actions">
+                            <div class="filter-controls">
+                                <input type="text" id="adminUserSearch" class="filter-input" placeholder="Search users...">
+                                <select id="adminUserTypeFilter" class="filter-select">
+                                    <option value="">All Roles</option>
+                                    <option value="student">Students</option>
+                                    <option value="alumni">Alumni</option>
+                                    <option value="admin">Admins</option>
+                                </select>
+                                <select id="adminUserVerifiedFilter" class="filter-select">
+                                    <option value="">All Status</option>
+                                    <option value="false">Pending</option>
+                                    <option value="true">Verified</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="adminUsersList" class="admin-table-container"></div>
+                    <div id="adminUsersPagination" class="pagination-bar"></div>
+                </div>
+
+                <!-- Admin: Event Management Tab -->
+                <div id="admin-events-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-calendar-alt"></i> Event Management</h1>
+                    </div>
+                    <div id="adminEventsList" class="content-list"></div>
+                </div>
+
+                <!-- Admin: Content Management Tab -->
+                <div id="admin-content-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-file-alt"></i> Content Management</h1>
+                    </div>
+                    <div class="split-sections">
+                        <section class="section-block">
+                            <h3>Articles</h3>
+                            <div id="adminArticlesList" class="content-list"></div>
+                        </section>
+                        <section class="section-block">
+                            <h3>Questions</h3>
+                            <div id="adminQuestionsList" class="content-list"></div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- Admin: Analytics Tab -->
+                <div id="admin-analytics-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-chart-bar"></i> Platform Analytics</h1>
+                    </div>
+                    <div id="adminAnalyticsContainer" class="stats-grid"></div>
+                </div>
+
+                <!-- Admin: System Settings Tab -->
+                <div id="admin-settings-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1><i class="fas fa-cogs"></i> System Health &amp; Status</h1>
+                        <button type="button" class="btn btn-secondary" id="refreshHealthBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh Health
+                        </button>
+                    </div>
+                    <div id="adminHealthContainer" class="form-card"></div>
+                </div>
             </main>
         </div>
     </div>
 
     <!-- Modal Container -->
     <div id="modalContainer"></div>
-    
+
     <!-- Toast Container -->
     <div id="toastContainer" class="toast-container"></div>
 
-    <script src="js/app.js"></script>
-    <script src="js/components.js"></script>
     <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
-
