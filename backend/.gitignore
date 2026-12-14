@@ -6,8 +6,11 @@
 # Dependencies
 node_modules/
 
-# Database files
-database/
+# Local database/runtime files only. Application migrations and database
+# modules under src/database/ must be committed for production deployments.
+database/*.sqlite
+database/*.db
+database/*.tmp
 backups/
 
 # Logs
